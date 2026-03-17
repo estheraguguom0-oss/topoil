@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PalmOil Premium - Quality Palm Oil Production & Supply</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-green: #1b5e20;
+            --light-green: #2d7d2d;
+            --gold: #d4af37;
+            --dark-bg: #0a1f0e;
+            --light-text: #f5f5f5;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; color: #333; line-height: 1.6; overflow-x: hidden; }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 31, 14, 0.98);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        nav a:hover { color: var(--gold); }
+
+        .hero {
+            margin-top: 70px;
+            min-height: 90vh;
+            background: linear-gradient(rgba(27, 94, 32, 0.7), rgba(11, 31, 14, 0.8)), 
+                        linear-gradient(135deg, #6b9d3c, #1b5e20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light-text);
+        }
+        .hero-content { max-width: 800px; padding: 2rem; }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p { font-size: 1.2rem; margin-bottom: 2.5rem; color: #d4d4d4; }
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark-bg);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--gold);
+        }
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--dark-bg);
+        }
+
+        .section {
+            padding: 6rem 2rem;
+        }
+        .about { background: #f8f8f8; }
+        .products { background: white; }
+        .production { background: linear-gradient(135deg, #f8f8f8, #fafafa); }
+        .quality { background: white; }
+        .gallery { background: #f8f8f8; }
+        .testimonials { background: white; }
+        .blog { background: #f8f8f8; }
+        .contact { background: #f8f8f8; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-green);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .products-grid, .quality-grid, .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .product-card, .blog-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--gold);
+        }
+        .product-card:hover, .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        .product-image, .blog-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--light-green), var(--primary-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            font-size: 3rem;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .timeline-item {
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+        .timeline-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), #c9920a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-badge {
+            text-align: center;
+            padding: 2rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .cert-badge:hover {
+            border-color: var(--gold);
+            transform: scale(1.05);
+        }
+        .cert-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        .quality-statement {
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .gallery-item svg {
+            width: 100%;
+            height: 100%;
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(27, 94, 32, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-overlay i {
+            color: var(--gold);
+            font-size: 2rem;
+        }
+
+        .testimonial-card {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--gold);
+        }
+        .stars {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .quote-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            color: white;
+        }
+        .quote-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+        .quote-form input, .quote-form textarea {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .quote-form textarea {
+            grid-column: 1 / -1;
+        }
+        .quote-form button {
+            grid-column: 1 / -1;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), #c9920a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+        .faq-question {
+            padding: 1.5rem;
+            background: #f9f9f9;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            padding: 3rem 2rem 1rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .floating-buttons {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 999;
+        }
+        .float-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #c9920a);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+        .call-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .about-content, .contact-grid { grid-template-columns: 1fr; }
+            .quote-form { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-leaf"></i> PalmOil Premium
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#production">Process</a></li>
+                    <li><a href="#quality">Quality</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Premium Quality Palm Oil Production & Supply</h1>
+            <p>We produce and supply high-quality, organic and industrial-grade palm oil for local and international markets.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+                <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Our Palm Oil Company</h2>
+            <div class="about-content">
+                <div>
+                    <h3 style="color: var(--primary-green); margin-bottom: 1rem; font-size: 1.5rem;">Premium Quality Since 1995</h3>
+                    <p>With over 25 years of experience, PalmOil Premium is a trusted name in the industry. We maintain the highest standards of quality, sustainability, and ethical practices.</p>
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <h4><i class="fas fa-tractor" style="color: var(--gold);"></i> Farm Size</h4>
+                            <p>5,000+ hectares</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fas fa-cubes" style="color: var(--gold);"></i> Capacity</h4>
+                            <p>50,000+ tons/year</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fas fa-globe" style="color: var(--gold);"></i> Export</h4>
+                            <p>40+ countries</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4><i class="fas fa-award" style="color: var(--gold);"></i> Experience</h4>
+                            <p>25+ years</p>
+                        </div>
+                    </div>
+                </div>
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bgGrad"><stop offset="0%" style="stop-color:#6b9d3c"/><stop offset="100%" style="stop-color:#1b5e20"/></linearGradient>
+                    </defs>
+                    <rect width="400" height="400" fill="url(#bgGrad)"/>
+                    <circle cx="80" cy="150" r="20" fill="#2d7d2d"/><rect x="75" y="170" width="10" height="80" fill="#8b7355"/>
+                    <circle cx="280" cy="180" r="25" fill="#2d7d2d"/><rect x="273" y="205" width="14" height="90" fill="#8b7355"/>
+                    <circle cx="200" cy="100" r="30" fill="#2d7d2d"/><rect x="190" y="130" width="20" height="100" fill="#8b7355"/>
+                    <path d="M0,300 Q100,280 200,300 T400,300 L400,400 L0,400 Z" fill="#2d7d2d" opacity="0.6"/>
+                    <circle cx="320" cy="80" r="40" fill="#d4af37" opacity="0.7"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="section products" id="products">
+        <div class="container">
+            <h2 class="section-title">Our Palm Oil Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-droplet"></i></div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: var(--primary-green); margin-bottom: 0.5rem;">Crude Palm Oil (CPO)</h3>
+                        <p>100% pure, unrefined palm oil with natural properties.</p>
+                        <button class="btn btn-primary" style="width: 100%; padding: 0.6rem;">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-vial"></i></div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: var(--primary-green); margin-bottom: 0.5rem;">Refined Palm Oil</h3>
+                        <p>Processed for food industry with superior quality.</p>
+                        <button class="btn btn-primary" style="width: 100%; padding: 0.6rem;">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-nut"></i></div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: var(--primary-green); margin-bottom: 0.5rem;">Palm Kernel Oil</h3>
+                        <p>Ideal for cosmetics and food applications.</p>
+                        <button class="btn btn-primary" style="width: 100%; padding: 0.6rem;">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-bread-slice"></i></div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: var(--primary-green); margin-bottom: 0.5rem;">Palm Kernel Cake</h3>
+                        <p>High-protein animal feed byproduct.</p>
+                        <button class="btn btn-primary" style="width: 100%; padding: 0.6rem;">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-flask"></i></div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: var(--primary-green); margin-bottom: 0.5rem;">Organic Red Palm Oil</h3>
+                        <p>Premium certified organic product.</p>
+                        <button class="btn btn-primary" style="width: 100%; padding: 0.6rem;">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"><i class="fas fa-barrel"></i></div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: var(--primary-green); margin-bottom: 0.5rem;">Bulk Industrial Supply</h3>
+                        <p>Customized bulk orders available.</p>
+                        <button class="btn btn-primary" style="width: 100%; padding: 0.6rem;">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section production" id="production">
+        <div class="container">
+            <h2 class="section-title">Our Production Process</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 style="color: var(--primary-green);">Harvesting</h3>
+                    <p>Hand-selected ripe fruit bunches for optimal quality.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-fire"></i></div>
+                    <h3 style="color: var(--primary-green);">Sterilization</h3>
+                    <p>High-temperature steam treatment preservation.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-gears"></i></div>
+                    <h3 style="color: var(--primary-green);">Threshing</h3>
+                    <p>Mechanical separation with minimal damage.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-compress"></i></div>
+                    <h3 style="color: var(--primary-green);">Extraction</h3>
+                    <p>Industrial pressing for maximum yield.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-filter"></i></div>
+                    <h3 style="color: var(--primary-green);">Purification</h3>
+                    <p>Advanced filtration and refining.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-box"></i></div>
+                    <h3 style="color: var(--primary-green);">Distribution</h3>
+                    <p>Hygienic packaging for worldwide delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section quality" id="quality">
+        <div class="container">
+            <h2 class="section-title">Quality & Certification</h2>
+            <div class="quality-grid">
+                <div class="cert-badge">
+                    <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>ISO 9001</h3>
+                    <p>Quality Management</p>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>RSPO Certified</h3>
+                    <p>Sustainable Production</p>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon"><i class="fas fa-shield"></i></div>
+                    <h3>HACCP Standards</h3>
+                    <p>Food Safety Compliance</p>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Export Licensed</h3>
+                    <p>International Trade</p>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Organic Certified</h3>
+                    <p>Organic Methods</p>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon"><i class="fas fa-recycle"></i></div>
+                    <h3>Eco-Friendly</h3>
+                    <p>Sustainable Practices</p>
+                </div>
+            </div>
+            <div class="quality-statement">
+                Committed to sustainable and environmentally friendly production practices that benefit our communities and protect our planet.
+            </div>
+        </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Our Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <svg viewBox="0 0 400 400"><defs><linearGradient id="sky"><stop offset="0%" style="stop-color:#87ceeb"/><stop offset="100%" style="stop-color:#e0f6ff"/></linearGradient></defs><rect width="400" height="400" fill="url(#sky)"/><ellipse cx="100" cy="80" rx="40" ry="30" fill="white" opacity="0.8"/></svg>
+                    <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#d4af37" opacity="0.3"/><rect x="50" y="50" width="300" height="300" fill="#8b7355" rx="10"/><circle cx="200" cy="150" r="60" fill="#d4af37"/><text x="200" y="320" font-size="24" fill="#1b5e20" text-anchor="middle">Factory</text></svg>
+                    <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#2d7d2d"/><rect x="20" y="150" width="80" height="200" fill="#8b7355"/><circle cx="60" cy="120" r="40" fill="#1b5e20"/><rect x="150" y="120" width="80" height="230" fill="#8b7355"/><circle cx="190" cy="70" r="50" fill="#1b5e20"/><rect x="280" y="140" width="80" height="210" fill="#8b7355"/><circle cx="320" cy="100" r="45" fill="#1b5e20"/></svg>
+                    <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#e8d7c3"/><rect x="40" y="80" width="320" height="240" fill="#8b7355" rx="10"/><rect x="80" y="120" width="80" height="160" fill="#d4af37" rx="5"/><rect x="200" y="120" width="80" height="160" fill="#d4af37" rx="5"/><text x="200" y="360" font-size="20" fill="#1b5e20" text-anchor="middle">Packaging</text></svg>
+                    <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#1b5e20"/><rect x="60" y="100" width="280" height="200" fill="#d4af37" rx="10"/><rect x="100" y="140" width="50" height="130" fill="#8b7355" rx="5"/><rect x="250" y="140" width="50" height="130" fill="#8b7355" rx="5"/><text x="200" y="360" font-size="20" fill="#d4af37" text-anchor="middle">Delivery</text></svg>
+                    <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#e0e0e0"/><circle cx="100" cy="120" r="45" fill="#d4af37"/><circle cx="250" cy="150" r="50" fill="#d4af37"/><circle cx="180" cy="280" r="55" fill="#d4af37"/><text x="200" y="360" font-size="20" fill="#1b5e20" text-anchor="middle">Quality</text></svg>
+                    <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Client Testimonials</h2>
+            <div class="products-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p style="color: #555; margin: 1rem 0; font-style: italic;">"Exceptional quality and reliability. PalmOil Premium has been our trusted supplier for 8 years."</p>
+                    <p style="color: var(--primary-green); font-weight: 600;">Ahmed Kofi</p>
+                    <p style="color: #999; font-size: 0.9rem;">Managing Director, Global Trade Ltd</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p style="color: #555; margin: 1rem 0; font-style: italic;">"Their organic palm oil has exceeded expectations. Quality and certification are impeccable."</p>
+                    <p style="color: var(--primary-green); font-weight: 600;">Maria Santos</p>
+                    <p style="color: #999; font-size: 0.9rem;">Procurement Officer, European Imports</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p style="color: #555; margin: 1rem 0; font-style: italic;">"Professional team, excellent communication, and timely delivery. Highly recommended."</p>
+                    <p style="color: var(--primary-green); font-weight: 600;">Rajesh Patel</p>
+                    <p style="color: #999; font-size: 0.9rem;">Operations Manager, Asian Distributors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section blog" id="blog">
+        <div class="container">
+            <h2 class="section-title">Industry News & Insights</h2>
+            <div class="products-grid">
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-leaf"></i></div>
+                    <div style="padding: 1.5rem;">
+                        <p style="color: var(--gold); font-size: 0.85rem;">March 2024</p>
+                        <h3 style="color: var(--primary-green); margin: 0.5rem 0;">Sustainable Palm Oil Future</h3>
+                        <p>Explore how sustainable practices are reshaping the palm oil industry.</p>
+                        <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">Read More →</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-chart-line"></i></div>
+                    <div style="padding: 1.5rem;">
+                        <p style="color: var(--gold); font-size: 0.85rem;">February 2024</p>
+                        <h3 style="color: var(--primary-green); margin: 0.5rem 0;">Market Trends 2024</h3>
+                        <p>Analysis of market dynamics and investment opportunities in palm oil sector.</p>
+                        <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">Read More →</a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-flask"></i></div>
+                    <div style="padding: 1.5rem;">
+                        <p style="color: var(--gold); font-size: 0.85rem;">January 2024</p>
+                        <h3 style="color: var(--primary-green); margin: 0.5rem 0;">Quality Standards</h3>
+                        <p>Understanding international quality standards and certification requirements.</p>
+                        <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section" id="quote">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 2rem;">Need Bulk Palm Oil Supply?</h2>
+            <form class="quote-form" onsubmit="alert('Thank you! We will contact you soon.'); return false;">
+                <input type="text" placeholder="Your Name" required style="font-size: 1rem;">
+                <input type="text" placeholder="Company Name" required style="font-size: 1rem;">
+                <input type="email" placeholder="Email Address" required style="font-size: 1rem;">
+                <input type="tel" placeholder="Phone Number" required style="font-size: 1rem;">
+                <input type="text" placeholder="Quantity Required (MT)" required style="font-size: 1rem;">
+                <textarea placeholder="Special Requirements" required style="font-size: 1rem;"></textarea>
+                <button type="submit" class="btn btn-primary">Request Quote</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h3 style="color: var(--primary-green);">Address</h3>
+                            <p>Plot 45, Oil Palm Avenue<br>Port Harcourt, Rivers State<br>Nigeria</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h3 style="color: var(--primary-green);">Phone</h3>
+                            <p>+234 (0) 803-456-7890<br>+234 (0) 704-123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h3 style="color: var(--primary-green);">Email</h3>
+                            <p>info@palmoilpremium.com<br>sales@palmoilpremium.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h3 style="color: var(--primary-green);">Business Hours</h3>
+                            <p>Mon-Fri: 8:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00 PM<br>Sun: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3942.5876543210!2d7.0089!3d4.7731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1sPort%20Harcourt!5e0!3m2!1sen!2s" style="width: 100%; height: 400px; border-radius: 10px; border: none;"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>PalmOil Premium is a leading producer and exporter of high-quality palm oil since 1995.</p>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <a href="#" style="color: #ccc; text-decoration: none;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="color: #ccc; text-decoration: none;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color: #ccc; text-decoration: none;"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" style="color: #ccc; text-decoration: none;"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul style="list-style: none;">
+                    <li><a href="#home" style="color: #ccc; text-decoration: none;">Home</a></li>
+                    <li><a href="#about" style="color: #ccc; text-decoration: none;">About Us</a></li>
+                    <li><a href="#products" style="color: #ccc; text-decoration: none;">Products</a></li>
+                    <li><a href="#contact" style="color: #ccc; text-decoration: none;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul style="list-style: none;">
+                    <li><a href="#" style="color: #ccc; text-decoration: none;">Crude Palm Oil</a></li>
+                    <li><a href="#" style="color: #ccc; text-decoration: none;">Refined Palm Oil</a></li>
+                    <li><a href="#" style="color: #ccc; text-decoration: none;">Palm Kernel Oil</a></li>
+                    <li><a href="#" style="color: #ccc; text-decoration: none;">Organic Red Palm Oil</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for latest updates</p>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                    <input type="email" placeholder="Your email" style="flex: 1; padding: 0.8rem; border: none; border-radius: 6px;">
+                    <button style="padding: 0.8rem 1.2rem; background: var(--gold); color: var(--dark-bg); border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #999;">
+            <p>&copy; 2024 PalmOil Premium. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="floating-buttons">
+        <a href="tel:+2348034567890" class="float-btn call-btn" title="Call Now"><i class="fas fa-phone"></i></a>
+        <a href="https://wa.me/2348034567890" class="float-btn" title="WhatsApp Us" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({behavior: 'smooth'});
+                }
+            });
+        });
+
+        document.querySelectorAll('.faq-question').forEach(el => {
+            el.addEventListener('click', function() {
+                this.parentElement.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
